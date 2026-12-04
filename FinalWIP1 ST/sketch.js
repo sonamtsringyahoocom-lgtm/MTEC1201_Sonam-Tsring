@@ -1,4 +1,3 @@
-///Sonam Tsring
 color = [];
 let x1 = 720;
 let y1 = 650;
@@ -7,21 +6,12 @@ let c1 = 100;
 let c2 = 650;
 let h1 = 287.5;
 let h2 = 300;
-let a1 = 100;
-let a2 = 130;
-let a3 = 160
-let a4 = 190
-let a5 = 220
-let a6 = 250
-let a7 = 280
-let a8 = 310
-let a9 = 340
-let a10 = 370
+let a1 = [30,100,150,190,230,50,90,130,170,210,50,100,150,200];
+let a2 = [300,300,300,300,300,400,400,400,400,400,525,525,525,525];
 let st1 = 1200
 let st2 = 500
 let st3 = 1200
 let st4 = 500
-
 function setup() {
   createCanvas(1440,750);
 color = [
@@ -51,18 +41,21 @@ function carrot(c1,c2){
 fill("orange")
 triangle(c1,c2, c1-50,c2+10, c1,c2+20)
 }
-function coal(){
+function coal(a1,a2){
 fill("black")
-circle(a1,a1+150,40)
-circle(a2,a2+40,40)
-circle(a3,a3+150,20)
-circle(a4,a4,20)
-circle(a5,a5,20)
-circle(a6-70,a6+40,20)
-circle(a7-90,a7-60,20)
-circle(a8-120,a8,20)
-circle(a9-100,a9,20)
-circle(a10-100,a10-120,20)
+circle(a1[1],a2[1],45)
+circle(a1[2],a2[2],45)
+circle(a1[3],a2[3],20)
+circle(a1[4],a2[4],20)
+circle(a1[5],a2[5],20)
+circle(a1[6],a2[6],20)
+circle(a1[7],a2[7],20)
+circle(a1[8],a2[8],20)
+circle(a1[9],a2[9],20)
+circle(a1[10],a2[10],35)
+circle(a1[11],a2[11],35)
+circle(a1[12],a2[12],35)
+circle(a1[13],a2[13],35)
 }
 function sticks(){
 fill("brown")
@@ -93,12 +86,11 @@ background("lightblue");
   textSize(50);
   text("Press p to Start", 500,500);
 }
-
 function draw() {
   if (game1 === "start") {
     drawStartScreen();
   }
   else if (game1 === "game") {
-    Playgame(), drawHat(h1,h2), carrot(c1,c2), coal(), sticks();
+    Playgame(), drawHat(h1,h2), carrot(c1,c2), coal(a1,a2), sticks();
 }
 }
