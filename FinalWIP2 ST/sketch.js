@@ -1,4 +1,4 @@
-let colorList = [];
+let colorList = ['red','green','white'];
 let dc;
 let x1 = 720;
 let y1 = 650;
@@ -11,14 +11,14 @@ let stickL;
 
 function setup() {
   createCanvas(1440, 750);
-  colorList = ["red", "green", "white"];
-  dc = colorList;
+  if (frameCount % 10 === 0) {
+    dc = random(colorList);
+  }
 
   hat = new DraggingObject(287.5, 300);
   carrotN = new DraggingObject(100, 650);
   stickR = new DraggingObject(1200, 500);
   stickL = new DraggingObject(1200, 400);
-
 }
 
 function resetItems() {
@@ -38,7 +38,10 @@ function Playgame() {
   circle(x1, y1, 300);
   circle(x1, y1 - 190, 250);
   circle(x1, y1 - 345, 200);
-  fill(random(dc));
+  if (frameCount % 10 === 0) {
+    dc = random(colorList);
+  }
+  fill(dc);
   textSize(50);
   text("Build Your Snowman", 200, 100);
   text("Press r to Restart", 1000, 100);
@@ -134,7 +137,7 @@ class DraggingObject {
   }
 
   SDragger() {
-    if (dist(mouseX, mouseY, this.x, this.y) < 50) {
+    if (dist(mouseX, mouseY, this.x, this.y) < 100) {
       this.Dragging = true;
     }
   }
